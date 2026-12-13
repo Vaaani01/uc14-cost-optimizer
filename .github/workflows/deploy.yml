@@ -1,0 +1,57 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+    permissions:
+      contents: read
+      id-token: write
+
+  deploy:
+    needs: checks
+    runs-on: ubuntu-latest
+    environment: production # waits for manual approval
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      TF_VAR_owner: ${{ vars.OWNER_TAG }}
+      TF_VAR_alert_email: ${{ secrets.ALERT_EMAIL }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: "1.17.0"
+          terraform_wrapper: false
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE }}
+          aws-region: ${{ vars.AWS_REGION }}
+          mask-aws-account-id: true
+      - name: Plan
+        working-directory: infra/main
+        run: |
+          terraform init -input=false -backend-config="bucket=${{ vars.STATE_BUCKET }}"
+          terraform plan -input=false -out=plan.tfplan
+          terraform show -json plan.tfplan > plan.json
+      - name: Tag policy
+        run: python3 scripts/check_tags.py infra/main/plan.json
+      - name: Apply infrastructure
+        working-directory: infra/main
+        run: terraform apply -input=false plan.tfplan
+      - name: Release the Lambda (blue-green)
+        run: scripts/deploy.sh
+        env:
+          ARTIFACTS_BUCKET: ${{ vars.ARTIFACTS_BUCKET }}
+          GIT_SHA: ${{ github.sha }}

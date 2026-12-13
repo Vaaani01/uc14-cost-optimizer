@@ -1,0 +1,44 @@
+# Terraform security scan. Anything not listed here fails the pipeline.
+directory: [infra]
+framework: [terraform]
+compact: true
+quiet: true
+skip-download: true
+skip-check:
+  # Cost: enterprise features that would defeat the purpose of this project
+  - CKV_AWS_144   # S3 cross-region replication
+  - CKV_AWS_157   # RDS Multi-AZ, for a disposable test database
+  - CKV_AWS_118   # RDS enhanced monitoring
+  - CKV_AWS_353   # RDS Performance Insights
+  - CKV_AWS_354   # RDS Performance Insights encryption (feature is off)
+  - CKV_AWS_126   # EC2 one-minute monitoring
+  - CKV2_AWS_11   # VPC flow logs: the VPC has no internet route
+  - CKV_AWS_129   # RDS log export: the database holds no data
+  - CKV2_AWS_30   # RDS query logging: same reason
+  - CKV_AWS_338   # One-year log retention: 14 days is enough here
+  # Already encrypted with AWS-managed keys; a customer key costs $1 a month each
+  - CKV_AWS_145   # S3 with KMS
+  - CKV_AWS_158   # CloudWatch Logs with KMS
+  - CKV_AWS_173   # Lambda environment variables hold no secrets
+  - CKV_AWS_297   # EventBridge Scheduler with KMS
+  # Design choices
+  - CKV_AWS_117   # Lambda in a VPC: it only calls AWS APIs and would need NAT
+  - CKV_AWS_116   # Failed runs go to SQS through an on-failure destination
+  - CKV_AWS_115   # Reserved concurrency can fail on new accounts with low limits
+  - CKV_AWS_50    # X-Ray tracing: a single function with clear logs
+  - CKV_AWS_272   # Lambda code signing
+  - CKV_AWS_293   # RDS deletion protection would block the required clean-up
+  - CKV2_AWS_41   # EC2 has no role because the sample servers call no AWS APIs
+  - CKV_AWS_18    # S3 access logs
+  - CKV2_AWS_62   # S3 event notifications
+  # Policies that need "*": describe calls, KMS key policies, and the deploy
+  # role, which is limited by region, role name and a protected environment
+  - CKV_AWS_109
+  - CKV_AWS_111
+  - CKV_AWS_356
+  # Scanner limits: these are configured, but through for_each, module links or locals
+  - CKV_AWS_21    # S3 versioning
+  - CKV2_AWS_6    # S3 public access block
+  - CKV2_AWS_61   # S3 lifecycle
+  - CKV2_AWS_5    # Security groups are attached in another module
+  - CKV_AWS_358   # OIDC subject is an exact match on one repository

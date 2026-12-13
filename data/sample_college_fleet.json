@@ -1,0 +1,12 @@
+{
+  "label": "SAMPLE DATA: an invented college fleet, not a real bill",
+  "fixed": [],
+  "resources": [
+    { "name": "portal", "environment": "prod", "size": "t3.large", "count": 2, "storage_gb": 50, "sample_peak_cpu": 68 },
+    { "name": "portal-db", "environment": "prod", "size": "db.t4g.medium", "count": 1, "storage_gb": 100, "sample_peak_cpu": 55 },
+    { "name": "dev-servers", "environment": "dev", "size": "t3.medium", "count": 4, "storage_gb": 30, "sample_peak_cpu": 61 },
+    { "name": "lab-servers", "environment": "dev", "size": "t3.large", "count": 2, "storage_gb": 50, "sample_peak_cpu": 14 },
+    { "name": "test-servers", "environment": "test", "size": "t3.medium", "count": 3, "storage_gb": 30, "sample_peak_cpu": 18 },
+    { "name": "test-db", "environment": "test", "size": "db.t4g.medium", "count": 1, "storage_gb": 50, "sample_peak_cpu": 12 }
+  ]
+}

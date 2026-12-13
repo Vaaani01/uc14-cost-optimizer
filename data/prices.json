@@ -1,0 +1,16 @@
+{
+  "source": "AWS Price List, on-demand, Asia Pacific (Mumbai)",
+  "retrieved": "2026-12-13",
+  "currency": "USD",
+  "hourly": {
+    "t3.micro": 0.0112,
+    "t3.small": 0.0224,
+    "t3.medium": 0.0448,
+    "t3.large": 0.0896,
+    "db.t4g.micro": 0.021,
+    "db.t4g.small": 0.042,
+    "db.t4g.medium": 0.084
+  },
+  "gb_month": { "ebs_gp3": 0.0912, "rds_gp3": 0.131 },
+  "monthly": { "Secrets Manager secret": 0.4, "KMS customer key": 1.0 }
+}

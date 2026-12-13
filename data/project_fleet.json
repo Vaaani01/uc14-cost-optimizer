@@ -1,0 +1,9 @@
+{
+  "label": "ESTIMATE: the resources this project deploys",
+  "fixed": ["Secrets Manager secret", "KMS customer key"],
+  "resources": [
+    { "name": "uc14-dev-app", "environment": "dev", "size": "t3.micro", "count": 1, "storage_gb": 8 },
+    { "name": "uc14-prod-app", "environment": "prod", "size": "t3.micro", "count": 1, "storage_gb": 8 },
+    { "name": "uc14-test-db", "environment": "test", "size": "db.t4g.micro", "count": 1, "storage_gb": 20 }
+  ]
+}

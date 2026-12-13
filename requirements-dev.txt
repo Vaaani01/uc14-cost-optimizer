@@ -1,0 +1,7 @@
+bandit==1.9.4
+boto3==1.44.23
+checkov==3.1.47
+moto[ec2,rds,sns]==5.2.7
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.7

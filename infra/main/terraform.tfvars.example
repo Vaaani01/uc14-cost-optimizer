@@ -1,0 +1,3 @@
+# Copy to terraform.tfvars, which is git-ignored.
+owner       = "your-name"
+alert_email = "you@example.com"
